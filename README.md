@@ -14,16 +14,17 @@ via the `countries_name` parameter.
 
 | | |
 |---|---|
-| **CVE** | {CVE-YYYY-NNNNN} |
+| **CVE** | [CVE-2026-150469](https://www.cve.org/CVERecord?id=CVE-2026-150469) |
+| **VulDB** | [VDB-456818](https://vuldb.com/vuln/456818) |
 | **Vendor** | modified ([modified-shop.org](https://www.modified-shop.org/)) |
 | **Product** | modified eCommerce Shopsoftware, open-source PHP e-commerce platform ([modified-shop/modified-shop](https://github.com/modified-shop/modified-shop)) |
-| **Affected version** | 3.3.0 (r16825) |
+| **Affected version** | 3.3.0 (r16825); also present in 3.3.1, the latest release (2026-12-08) |
 | **Component** | `admin/countries.php`, parameter `countries_name` |
 | **CWE** | CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') |
 | **Suggested severity** | Medium (preliminary CVSS 3.1: 4.8, see section 10) |
-| **Status** | Unpatched (still present in the `main` branch as of 2026-11-12); CVE requested via VulDB |
-| **Published** | {YYYY-MM-DD} |
-| **Last updated** | {YYYY-MM-DD} |
+| **Status** | Unpatched: still present in release 3.3.1 and in the `main` branch as of 2026-12-12. Published by VulDB as VDB-456818, CVE-2026-150469 assigned |
+| **Published** | 2026-11-12 |
+| **Last updated** | 2026-12-12 |
 
 ---
 
@@ -405,10 +406,12 @@ WHERE countries_name REGEXP '[<>]';
 | 2026-11-10 | Vulnerability identified by static analysis (RedScan Research Team) |
 | 2026-11-10 | Dynamic validation performed in a lab environment |
 | 2026-11-12 | Vendor notified by email (info@modified-shop.org, per the vendor security policy) |
-| {YYYY-MM-DD} | Vendor acknowledged |
 | 2026-11-12 | CVE requested via VulDB (submission #1093810) |
+| 2026-11-12 | Advisory published on GitHub |
+| 2026-12-08 | Vendor released 3.3.1 without a fix for this issue |
+| 2026-12-11 | Accepted by VulDB as VDB-456818; CVE-2026-150469 assigned. VulDB reports that the vendor was contacted early and did not respond |
+| {YYYY-MM-DD} | Vendor acknowledged |
 | {YYYY-MM-DD} | Fix released |
-| {YYYY-MM-DD} | Advisory published |
 
 ---
 
@@ -418,9 +421,9 @@ WHERE countries_name REGEXP '[<>]';
 - **Product:** modified eCommerce Shopsoftware
 - **Channel:** email to info@modified-shop.org, as required by the vendor security policy (https://github.com/modified-shop/modified-shop/security/policy)
 - **First notification:** 2026-11-12
-- **Response status:** Awaiting response
-- **Vendor position:** {SUMMARY}
-- **Fixed version:** {FIXED_VERSION}
+- **Response status:** No response as of 2026-12-12. VulDB also reports that the vendor was contacted early and did not respond
+- **Vendor position:** Not available (no response)
+- **Fixed version:** None yet (3.3.1 is still affected)
 
 ---
 
@@ -461,10 +464,11 @@ WHERE countries_name REGEXP '[<>]';
 - https://cwe.mitre.org/data/definitions/116.html
 - https://capec.mitre.org/data/definitions/592.html
 - https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
-- {CVE_RECORD_URL}
-- {NVD_URL}
+- https://www.cve.org/CVERecord?id=CVE-2026-150469 (CVE record)
+- https://nvd.nist.gov/vuln/detail/CVE-2026-150469 (NVD)
+- https://www.cvedetails.com/cve/CVE-2026-150469/ (CVE Details)
 - https://vuldb.com/submit/1093810 (VulDB submission)
-- {VULDB_ENTRY_URL}
+- https://vuldb.com/vuln/456818 (VulDB entry VDB-456818)
 
 ---
 
@@ -479,6 +483,7 @@ WHERE countries_name REGEXP '[<>]';
 | 1.4 | 2026-11-12 | Preliminary CVSS 3.1 vector added; status updated (unpatched in `main`); VulDB submission referenced; vendor notified by email |
 | 1.5 | 2026-11-13 | Vendor (modified) and product (modified eCommerce Shopsoftware) stated separately in the summary, identification and vendor communication sections, matching the VulDB submission; official lowercase spelling of the product name |
 | 1.6 | 2026-11-18 | Credits: Smith Braz listed by handle (5MITH) |
+| 1.7 | 2026-12-12 | CVE-2026-150469 and VulDB entry VDB-456818 added; status, timeline, vendor communication and references updated; 3.3.1 confirmed still affected |
 
 ---
 
