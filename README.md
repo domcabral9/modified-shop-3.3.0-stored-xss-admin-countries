@@ -40,7 +40,7 @@ via the `countries_name` parameter.
 - **Severity:** Low (VulDB CVSS 3.1 base score 2.4)
 - **Analysis method:** Static source code analysis and dynamic validation in a lab environment
 - **Dynamic validation:** Performed on 2026-11-10, JavaScript execution confirmed in the browser (section 9)
-- **Researcher:** Dom Cabral ([domcabral9](https://github.com/domcabral9)), *RedScan Research Team*
+- **Researcher:** AndrÃ© LuÃ­s Cabral da Silva ([domcabral9](https://github.com/domcabral9)), *RedScan Research Team*
 
 ---
 
@@ -453,7 +453,7 @@ WHERE countries_name REGEXP '[<>]';
 |:---:|:---:|
 | 🏅 **Lead Researcher** | Carlos Tuma ([bl4dsc4n](https://github.com/carlosalbertotuma)) |
 | 🏅 **Lead Researcher** | Smith Braz ([5MITH](https://github.com/smithbraz)) |
-| **Researcher** (dynamic validation and report) | Dom Cabral ([domcabral9](https://github.com/domcabral9)) |
+| **Researcher** (dynamic validation and report) | AndrÃ© LuÃ­s Cabral da Silva ([domcabral9](https://github.com/domcabral9)) |
 
 **Honors**
 
@@ -497,6 +497,7 @@ WHERE countries_name REGEXP '[<>]';
 | 1.6 | 2026-11-18 | Credits: Smith Braz listed by handle (5MITH) |
 | 1.7 | 2026-12-12 | CVE-2026-150469 and VulDB entry VDB-456818 added; status, timeline, vendor communication and references updated; 3.3.1 confirmed still affected |
 | 1.8 | 2026-12-12 | Severity, CVSS, CWE, CAPEC and ATT&CK aligned with the official VulDB classification; researcher's preliminary CVSS kept as superseded estimate |
+| 1.9 | 2026-12-12 | Researcher credited by full name, matching the VulDB entry |
 
 ---
 
