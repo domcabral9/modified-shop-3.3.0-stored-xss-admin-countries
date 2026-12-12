@@ -4,7 +4,7 @@
 
 <a href="https://github.com/carlosalbertotuma/RedScan_Research_Team"><img src="https://img.shields.io/badge/RedScan-Research%20Team-B22222?style=for-the-badge" alt="RedScan Research Team"></a>
 <img src="https://img.shields.io/badge/CWE--79-Stored%20XSS-orange?style=for-the-badge" alt="CWE-79 Stored XSS">
-<img src="https://img.shields.io/badge/Severity-Medium-yellow?style=for-the-badge" alt="Severity Medium">
+<img src="https://img.shields.io/badge/Severity-Low%20(CVSS%202.4)-green?style=for-the-badge" alt="Severity Low (CVSS 2.4)">
 
 </div>
 
@@ -18,10 +18,10 @@ via the `countries_name` parameter.
 | **VulDB** | [VDB-456818](https://vuldb.com/vuln/456818) |
 | **Vendor** | modified ([modified-shop.org](https://www.modified-shop.org/)) |
 | **Product** | modified eCommerce Shopsoftware, open-source PHP e-commerce platform ([modified-shop/modified-shop](https://github.com/modified-shop/modified-shop)) |
-| **Affected version** | 3.3.0 (r16825); also present in 3.3.1, the latest release (2026-12-08) |
+| **Affected version** | 3.3.0 (r16825); also present in 3.3.1, the latest release (2026-12-08). VulDB lists 3.0 to 3.3.0 as affected |
 | **Component** | `admin/countries.php`, parameter `countries_name` |
 | **CWE** | CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') |
-| **Suggested severity** | Medium (preliminary CVSS 3.1: 4.8, see section 10) |
+| **Severity** | Low: CVSS 3.1 base score 2.4 assigned by VulDB (see section 10) |
 | **Status** | Unpatched: still present in release 3.3.1 and in the `main` branch as of 2026-12-12. Published by VulDB as VDB-456818, CVE-2026-150469 assigned |
 | **Published** | 2026-11-12 |
 | **Last updated** | 2026-12-12 |
@@ -36,8 +36,8 @@ via the `countries_name` parameter.
 - **Endpoint:** `admin/countries.php`
 - **Functional parameter:** `countries_name`
 - **Vulnerability type:** Stored Cross-Site Scripting (Stored XSS)
-- **CWE:** CWE-79 (Primary), CWE-116 (Contributing)
-- **Suggested severity:** Medium
+- **CWE:** CWE-79 (Primary), CWE-116 (Contributing); VulDB also lists CWE-94 and CWE-74
+- **Severity:** Low (VulDB CVSS 3.1 base score 2.4)
 - **Analysis method:** Static source code analysis and dynamic validation in a lab environment
 - **Dynamic validation:** Performed on 2026-11-10, JavaScript execution confirmed in the browser (section 9)
 - **Researcher:** Dom Cabral ([domcabral9](https://github.com/domcabral9)), *RedScan Research Team*
@@ -277,7 +277,7 @@ Dynamic validation (section 9) confirmed JavaScript execution in the administrat
 
 **Result:** Stored XSS identified by static analysis and **confirmed by dynamic validation**.
 
-**Suggested classification:** Medium, given that administrative permission to create or modify countries is required.
+**Classification:** Low according to VulDB (CVSS 3.1 base score 2.4). The researcher's preliminary estimate was Medium, given that administrative permission to create or modify countries is required.
 
 ---
 
@@ -353,21 +353,33 @@ Loading `admin/countries.php` after the redirect renders the stored value as liv
 
 ## 10. Classification
 
-- **Suggested severity:** Medium
+- **Severity:** Low (VulDB classifies it as "problematic")
 
 ### CVSS
 
-- **CVSS:** {VECTOR_AND_SCORE to be confirmed}
-- **Preliminary estimate:** `CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:L/I:L/A:N` (4.8, Medium). `PR:H` because storing the payload requires an admin session; `UI:R` because another administrator must open the countries page; `S:C` because the impact lands in the victim's browser; `C:L/I:L` reflect reading page content and performing actions as the victim. The final calculation will be confirmed with the RedScan Research Team.
+Official scores assigned by VulDB (CNA) for CVE-2026-150469:
+
+- **CVSS 3.1:** `CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:U/C:N/I:L/A:N` (base 2.4, Low); temporal `E:P/RL:X/RC:C` (2.3)
+- **CVSS 2.0:** `AV:N/AC:L/Au:M/C:N/I:P/A:N` (base 3.3); temporal `E:POC/RL:ND/RC:C` (3.0)
+- **Researcher's preliminary estimate (superseded):** `CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:L/I:L/A:N` (4.8, Medium). `PR:H` because storing the payload requires an admin session; `UI:R` because another administrator must open the countries page; `S:C` because the impact lands in the victim's browser; `C:L/I:L` reflect reading page content and performing actions as the victim. VulDB scored the issue without scope change and without confidentiality impact, which lowers the score.
 
 ### CWE
 
 - **CWE-79:** Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')
 - **CWE-116:** Improper Encoding or Escaping of Output
+- **CWE-94:** Improper Control of Generation of Code ('Code Injection'), listed by VulDB
+- **CWE-74:** Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection'), listed by VulDB
 
 ### CAPEC
 
 - **CAPEC-592:** Stored XSS
+- **CAPEC-10:** Buffer Overflow via Environment Variables, listed by VulDB
+- **CAPEC-209:** XSS Using MIME Type Mismatch, listed by VulDB
+- **CAPEC-242:** Code Injection, listed by VulDB
+
+### ATT&CK
+
+- **T1059.007:** Command and Scripting Interpreter: JavaScript (assigned by VulDB)
 
 ---
 
@@ -484,6 +496,7 @@ WHERE countries_name REGEXP '[<>]';
 | 1.5 | 2026-11-13 | Vendor (modified) and product (modified eCommerce Shopsoftware) stated separately in the summary, identification and vendor communication sections, matching the VulDB submission; official lowercase spelling of the product name |
 | 1.6 | 2026-11-18 | Credits: Smith Braz listed by handle (5MITH) |
 | 1.7 | 2026-12-12 | CVE-2026-150469 and VulDB entry VDB-456818 added; status, timeline, vendor communication and references updated; 3.3.1 confirmed still affected |
+| 1.8 | 2026-12-12 | Severity, CVSS, CWE, CAPEC and ATT&CK aligned with the official VulDB classification; researcher's preliminary CVSS kept as superseded estimate |
 
 ---
 
