@@ -40,7 +40,7 @@ via the `countries_name` parameter.
 - **Severity:** Low (VulDB CVSS 3.1 base score 2.4)
 - **Analysis method:** Static source code analysis and dynamic validation in a lab environment
 - **Dynamic validation:** Performed on 2026-11-10, JavaScript execution confirmed in the browser (section 9)
-- **Researcher:** AndrÃ© LuÃ­s Cabral da Silva ([domcabral9](https://github.com/domcabral9)), *RedScan Research Team*
+- **Researcher:** André Luís Cabral da Silva ([domcabral9](https://github.com/domcabral9)), *RedScan Research Team*
 
 ---
 
@@ -453,7 +453,7 @@ WHERE countries_name REGEXP '[<>]';
 |:---:|:---:|
 | 🏅 **Lead Researcher** | Carlos Tuma ([bl4dsc4n](https://github.com/carlosalbertotuma)) |
 | 🏅 **Lead Researcher** | Smith Braz ([5MITH](https://github.com/smithbraz)) |
-| **Researcher** (dynamic validation and report) | AndrÃ© LuÃ­s Cabral da Silva ([domcabral9](https://github.com/domcabral9)) |
+| **Researcher** (dynamic validation and report) | André Luís Cabral da Silva ([domcabral9](https://github.com/domcabral9)) |
 
 **Honors**
 
